@@ -26,12 +26,10 @@ test('toHtml shows raw HTML as text and blocks script links', () => {
     assert.ok(html.includes('href="https://2connect.co.ke"'));
 });
 
-test('toHtml drops Doc images and starts headings at h2', () => {
-    const html = toHtml(
-        '# Title\n\n![][image1]\n\n[image1]: <data:image/png;base64,AAAA>',
-    );
+test('toHtml drops images and keeps heading levels', () => {
+    const html = toHtml('## Why\n\n![photo](https://example.com/a.jpg)');
 
-    assert.equal(html, '<h2>Title</h2>');
+    assert.equal(html, '<h2>Why</h2>');
 });
 
 test('problemsWith flags missing fields, bad slugs, dates and covers', () => {

@@ -59,6 +59,8 @@ const US = [
     'neighborhood',
     'counseling',
 ];
+// '2Connect Team' is kept for the articles published before bylines.
+const AUTHORS = ['Mwangi', 'Kelvin', 'Eve', '2Connect Team'];
 const KINDS = {
     guide: ['Training', 'Campus life', 'Wellness'],
     news: ['News'],
@@ -118,6 +120,10 @@ export function lintArticle(slug, source, ctx) {
 
     if (article.date && !/^\d{4}-\d{2}-\d{2}$/.test(article.date)) {
         error('date must be YYYY-MM-DD');
+    }
+
+    if (article.author && !AUTHORS.includes(article.author)) {
+        error(`author must be one of: ${AUTHORS.join(', ')}`);
     }
 
     if (article.kind && !KINDS[article.kind]?.includes(article.category)) {

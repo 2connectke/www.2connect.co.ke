@@ -1,16 +1,8 @@
 /**
- * First step of `npm run build`. Collects the published articles from the
- * 2Connect articles Google Sheet (its Apps Script web app, see
- * scripts/apps-script/) and from the Markdown files in content/articles/
- * (the daily pipeline in scripts/editorial/) and writes public/articles.json, which Vite copies
- * into dist/ for the app and scripts/prerender.mjs turns into one HTML page
- * per article.
- *
- * Environment:
- *   ARTICLES_URL  The Apps Script web app URL. When unset (local work, GitHub
- *                 checks) only content/articles/ is used. When set, any error
- *                 fails the build
- *                 so the live site keeps its last good version.
+ * First step of `npm run build`. Collects the Markdown files in content/articles/
+ * (written by the daily pipeline in scripts/editorial/, or by hand) and writes
+ * public/articles.json, which Vite copies into dist/ for the app and
+ * scripts/prerender.mjs turns into one HTML page per article.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,38 +37,27 @@ const escapeHtml = (value) =>
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
 
-// `shift` moves headings down one level: a Google Doc starts at h1, repo Markdown at h2.
-const renderer = (shift) =>
-    new Marked({ gfm: true }).use({
-        walkTokens(token) {
-            // The article title is the page's only h1, so a Doc's headings start at h2.
-            if (shift && token.type === 'heading') {
-                token.depth = Math.min(token.depth + 1, 6);
-            }
-
-            // Only web, mail, phone and on-site links; never javascript: and the like.
-            if (
-                token.type === 'link' &&
-                !/^(https?:|mailto:|tel:|\/(?!\/)|#)/i.test(token.href)
-            ) {
-                token.href = '#';
-            }
-        },
-        renderer: {
-            // Anyone who can edit the sheet's Docs writes this page: raw HTML shows as text.
-            html: ({ text }) => escapeHtml(text),
-            // shortcut: Doc images are dropped (Google exports them as huge base64 blobs);
-            // photos go in public/assets/images. Add an image upload step if writers need inline photos.
-            image: () => '',
-        },
-    });
-
-const docMarkdown = renderer(true);
-const repoMarkdown = renderer(false);
+const markdown = new Marked({ gfm: true }).use({
+    walkTokens(token) {
+        // Only web, mail, phone and on-site links; never javascript: and the like.
+        if (
+            token.type === 'link' &&
+            !/^(https?:|mailto:|tel:|\/(?!\/)|#)/i.test(token.href)
+        ) {
+            token.href = '#';
+        }
+    },
+    renderer: {
+        // The text is machine written from web research: raw HTML shows as text.
+        html: ({ text }) => escapeHtml(text),
+        // Inline images are dropped; an article has its cover photo.
+        image: () => '',
+    },
+});
 
 /** Article Markdown to safe HTML. */
-export function toHtml(source, shift = true) {
-    return (shift ? docMarkdown : repoMarkdown)
+export function toHtml(source) {
+    return markdown
         .parse(source)
         .replace(/<p>\s*<\/p>\n?/g, '')
         .trim();
@@ -107,7 +88,6 @@ export function parseArticle(slug, source) {
         publishedAt: meta.date,
         updatedAt: meta.updated,
         markdown: match[2].trim(),
-        fromRepo: true,
     };
 }
 
@@ -133,7 +113,7 @@ export function repoArticles() {
         });
 }
 
-/** Problems with one article from the sheet, empty when it can be published. */
+/** Problems with one article, empty when it can be published. */
 export function problemsWith(article, coverExists) {
     const problems = REQUIRED.filter(
         (field) => typeof article[field] !== 'string' || !article[field].trim(),
@@ -160,7 +140,7 @@ export function problemsWith(article, coverExists) {
     return problems;
 }
 
-/** Validates the web app's articles and shapes them for the site, newest first. */
+/** Validates the articles and shapes them for the site, newest first. */
 export function prepare(articles, coverExists) {
     const problems = articles.flatMap((article, index) =>
         problemsWith(article, coverExists).map(
@@ -199,39 +179,17 @@ export function prepare(articles, coverExists) {
                 1,
                 Math.round(article.markdown.split(/\s+/).length / 200),
             ),
-            html: toHtml(article.markdown, !article.fromRepo),
-            // Search and share extras, only repo articles have them.
+            html: toHtml(article.markdown),
+            // Search and share extras.
             keyword: article.keyword,
             ogImage: article.ogImage,
         }))
         .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
-async function sheetArticles(url) {
-    const response = await fetch(url, { redirect: 'follow' });
-
-    if (!response.ok) {
-        throw new Error(`Articles web app answered ${response.status}.`);
-    }
-
-    const data = await response.json();
-
-    if (data.error) {
-        throw new Error(`Articles web app: ${data.error}`);
-    }
-
-    if (!Array.isArray(data.articles)) {
-        throw new Error('Articles web app sent no "articles" list.');
-    }
-
-    return data.articles;
-}
-
-async function main() {
-    const url = process.env.ARTICLES_URL;
-    const sheet = url ? await sheetArticles(url) : [];
+function main() {
     const articles = prepare(
-        [...sheet, ...repoArticles()],
+        repoArticles(),
         (file) =>
             // Only a bare file name, so a cover can never point outside the images folder.
             /^[\w.-]+$/.test(file) && fs.existsSync(path.join(images, file)),
@@ -246,8 +204,10 @@ async function main() {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-    main().catch((error) => {
+    try {
+        main();
+    } catch (error) {
         console.error(error.message);
         process.exit(1);
-    });
+    }
 }

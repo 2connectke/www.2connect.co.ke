@@ -52,6 +52,9 @@ const ArticleCard = ({
             <p className="mt-3 leading-relaxed text-body">{article.excerpt}</p>
             <div className="mt-auto flex items-center justify-between gap-4 pt-8 text-sm text-body">
                 <span>
+                    <span className="block font-semibold text-ink">
+                        By {article.author}
+                    </span>
                     {formatDay(article.publishedAt)} · {article.minutes} min
                     read
                 </span>

@@ -118,7 +118,7 @@ const ArticleView = ({
 
                 <div
                     className="container-wide prose-article mt-12 max-w-[72ch] sm:mt-16"
-                    // Built from our own sheet and made safe in scripts/articles.mjs.
+                    // Built from our own Markdown and made safe in scripts/articles.mjs.
                     dangerouslySetInnerHTML={{ __html: article.html }}
                 />
             </article>

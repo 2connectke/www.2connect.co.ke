@@ -31,7 +31,7 @@ title: How to Volunteer in Nairobi on Weekends
 date: 2026-12-24
 excerpt: 130 to 155 characters that say what the reader gets and use the keyword naturally.
 category: Training
-author: 2Connect Team
+author: Mwangi
 kind: guide
 keyword: volunteer in Nairobi
 cover: 2connect-outreach-02.jpg
@@ -43,6 +43,7 @@ ogCta: Read the guide
 ---
 ```
 
+- **author:** Mwangi, Kelvin or Eve, taken from the bylines in the run prompt. No prompt byline: pick one at random.
 - **title:** 45-55 characters (the site adds " · 2Connect"), never over 60. Contains the keyword. No clickbait.
 - **slug** (file name): 3-7 words, lowercase hyphens, keyword words included, no dates.
 - **excerpt:** the meta description and card text.

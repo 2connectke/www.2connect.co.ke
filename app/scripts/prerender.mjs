@@ -25,7 +25,7 @@ const readJson = (file) =>
     JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const seo = readJson('src/data/seo.json');
 const faqs = readJson('src/data/faq.json');
-// Written by scripts/articles.mjs from the articles sheet; Vite copies it into dist/.
+// Written by scripts/articles.mjs from content/articles/; Vite copies it into dist/.
 const articlesFile = path.join(dist, 'articles.json');
 const articles = fs.existsSync(articlesFile)
     ? JSON.parse(fs.readFileSync(articlesFile, 'utf8'))

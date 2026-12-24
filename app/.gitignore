@@ -1,6 +1,6 @@
 /node_modules
 /dist
-# Written by scripts/articles.mjs from the articles sheet.
+# Written by scripts/articles.mjs from content/articles/.
 /public/articles.json
 /.wrangler
 /photo-originals
