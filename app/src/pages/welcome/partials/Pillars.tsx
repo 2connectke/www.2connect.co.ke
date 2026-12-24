@@ -60,6 +60,7 @@ const Pillars = () => {
                                 <img
                                     src={pillar.image}
                                     alt=""
+                                    loading="lazy"
                                     style={{
                                         objectPosition: pillar.imagePosition,
                                     }}
@@ -138,7 +139,10 @@ const Pillars = () => {
                                                         href="/services"
                                                         className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-white/30 underline-offset-8 transition-colors hover:decoration-sun"
                                                     >
-                                                        Learn more
+                                                        Learn more{' '}
+                                                        <span className="sr-only">
+                                                            about {pillar.title}
+                                                        </span>
                                                     </Link>
                                                 </motion.div>
                                             )}

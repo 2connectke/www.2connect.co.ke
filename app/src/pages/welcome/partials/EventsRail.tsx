@@ -75,6 +75,7 @@ const EventsRail = () => {
                                             objectPosition: event.imagePosition,
                                         }}
                                         alt={event.title}
+                                        loading="lazy"
                                         className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out-expo group-hover:scale-110"
                                     />
                                     <div className="absolute inset-0 bg-ink/40" />
