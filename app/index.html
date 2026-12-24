@@ -53,10 +53,19 @@
 
         <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
         <link rel="dns-prefetch" href="https://fonts.bunny.net" />
+        <!-- media="print" until loaded, so the fonts never hold back the first paint. -->
         <link
-            href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,500,600,700,800|instrument-sans:400,500,600,700"
+            href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,500,600,700,800|instrument-sans:400,500,600,700&display=swap"
             rel="stylesheet"
+            media="print"
+            onload="this.media = 'all'"
         />
+        <noscript>
+            <link
+                href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,500,600,700,800|instrument-sans:400,500,600,700&display=swap"
+                rel="stylesheet"
+            />
+        </noscript>
 
         <script type="module" src="/src/main.tsx"></script>
         <title>2Connect</title>

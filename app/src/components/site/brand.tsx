@@ -21,6 +21,8 @@ export default function Brand({
             <img
                 src="/assets/images/connect_logo.png"
                 alt=""
+                width={220}
+                height={169}
                 className="h-9 w-auto transition-transform duration-700 ease-out-expo group-hover:scale-105 group-hover:rotate-[-8deg]"
             />
             <span
