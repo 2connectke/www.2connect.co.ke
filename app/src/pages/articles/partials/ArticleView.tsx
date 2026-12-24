@@ -9,6 +9,7 @@ import type { Article } from '@/lib/articles';
 import { Link } from '@/lib/router';
 import ArticleCard from './ArticleCard';
 import Notice from './Notice';
+import ShareButton from './ShareButton';
 
 /** One article: header, cover photo, the text, then more stories. */
 const ArticleView = ({
@@ -106,6 +107,7 @@ const ArticleView = ({
                         </time>
                         {updated} · {article.minutes} min read
                     </p>
+                    <ShareButton article={article} className="mt-6" />
                 </header>
 
                 <Reveal className="container-wide mt-12 sm:mt-16">
@@ -121,6 +123,10 @@ const ArticleView = ({
                     // Built from our own Markdown and made safe in scripts/articles.mjs.
                     dangerouslySetInnerHTML={{ __html: article.html }}
                 />
+
+                <div className="container-wide mt-12 max-w-[72ch]">
+                    <ShareButton article={article} />
+                </div>
             </article>
 
             {more.length > 0 && (

@@ -3,6 +3,7 @@ import * as React from 'react';
 import Footer from '@/components/footer';
 import Navbar from '@/components/navbar';
 import SmoothScroll from '@/components/site/smooth-scroll';
+import WhatsAppChat from '@/components/site/whatsapp-chat';
 
 export default function PublicLayout({
     children,
@@ -18,6 +19,7 @@ export default function PublicLayout({
                 <Navbar />
                 <main>{children}</main>
                 {footer && <Footer />}
+                {footer && <WhatsAppChat />}
             </div>
         </MotionConfig>
     );
