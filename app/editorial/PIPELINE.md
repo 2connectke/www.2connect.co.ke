@@ -6,7 +6,7 @@ Read first: `editorial/STYLE.md` (the rulebook; follow it exactly), `editorial/P
 
 ## Stage 1: Research (you)
 1. Run `node scripts/editorial/candidates.mjs editorial/runs/<date>/candidates.json` and read it.
-2. Split the article count evenly over the three slots in STYLE.md section 2: `guide`, `news`, `partner` (3 articles = one each, 6 = two each). Skip a slot rather than force a weak piece.
+2. Split the article count evenly over the three slots in STYLE.md section 2: `guide`, `news`, `partner` (3 articles = one each, 6 = two each). Never force a weak piece. If the news slot has nothing suitable, give its places to `guide` or `partner` (guide first for an odd one) so the article count is still met.
 3. Keyword research: for each article pick a primary keyword (start from keywords.json), search it with WebSearch, read what already ranks, and note the question people are asking that those pages answer badly. That gap is the angle. No two articles share a keyword, now or with earlier articles.
 4. For every article find the **primary or authoritative source** (official publication, government or UN page, the organisation's own announcement, published research) with WebSearch and WebFetch, and read it. Guides need 2+ authoritative sources.
 5. Write `editorial/runs/<date>/plan.json`: `[{ "slug", "kind", "keyword", "angle", "cover", "sources": [urls], "why" }]`. Slugs are new, 3-7 words, lowercase hyphenated, containing the keyword's main words.
