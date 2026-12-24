@@ -1,14 +1,15 @@
 /**
- * First step of `npm run build`. Fetches the published articles from the
+ * First step of `npm run build`. Collects the published articles from the
  * 2Connect articles Google Sheet (its Apps Script web app, see
- * scripts/apps-script/) and writes public/articles.json, which Vite copies
+ * scripts/apps-script/) and from the Markdown files in content/articles/
+ * (the daily pipeline in scripts/editorial/) and writes public/articles.json, which Vite copies
  * into dist/ for the app and scripts/prerender.mjs turns into one HTML page
  * per article.
  *
  * Environment:
  *   ARTICLES_URL  The Apps Script web app URL. When unset (local work, GitHub
- *                 checks) an existing public/articles.json is kept, or an
- *                 empty list is written. When set, any error fails the build
+ *                 checks) only content/articles/ is used. When set, any error
+ *                 fails the build
  *                 so the live site keeps its last good version.
  */
 import fs from 'node:fs';
@@ -20,6 +21,8 @@ import { Marked } from 'marked';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'public/articles.json');
 const images = path.join(root, 'public/assets/images');
+const contentDir = path.join(root, 'content/articles');
+const ogDir = path.join(root, 'public/og/articles');
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -42,37 +45,92 @@ const escapeHtml = (value) =>
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
 
-const markdown = new Marked({ gfm: true });
-markdown.use({
-    walkTokens(token) {
-        // The article title is the page's only h1, so a Doc's headings start at h2.
-        if (token.type === 'heading') {
-            token.depth = Math.min(token.depth + 1, 6);
-        }
+// `shift` moves headings down one level: a Google Doc starts at h1, repo Markdown at h2.
+const renderer = (shift) =>
+    new Marked({ gfm: true }).use({
+        walkTokens(token) {
+            // The article title is the page's only h1, so a Doc's headings start at h2.
+            if (shift && token.type === 'heading') {
+                token.depth = Math.min(token.depth + 1, 6);
+            }
 
-        // Only web, mail, phone and on-site links; never javascript: and the like.
-        if (
-            token.type === 'link' &&
-            !/^(https?:|mailto:|tel:|\/(?!\/)|#)/i.test(token.href)
-        ) {
-            token.href = '#';
-        }
-    },
-    renderer: {
-        // Anyone who can edit the sheet's Docs writes this page: raw HTML shows as text.
-        html: ({ text }) => escapeHtml(text),
-        // shortcut: Doc images are dropped (Google exports them as huge base64 blobs);
-        // photos go in public/assets/images. Add an image upload step if writers need inline photos.
-        image: () => '',
-    },
-});
+            // Only web, mail, phone and on-site links; never javascript: and the like.
+            if (
+                token.type === 'link' &&
+                !/^(https?:|mailto:|tel:|\/(?!\/)|#)/i.test(token.href)
+            ) {
+                token.href = '#';
+            }
+        },
+        renderer: {
+            // Anyone who can edit the sheet's Docs writes this page: raw HTML shows as text.
+            html: ({ text }) => escapeHtml(text),
+            // shortcut: Doc images are dropped (Google exports them as huge base64 blobs);
+            // photos go in public/assets/images. Add an image upload step if writers need inline photos.
+            image: () => '',
+        },
+    });
+
+const docMarkdown = renderer(true);
+const repoMarkdown = renderer(false);
 
 /** Article Markdown to safe HTML. */
-export function toHtml(source) {
-    return markdown
+export function toHtml(source, shift = true) {
+    return (shift ? docMarkdown : repoMarkdown)
         .parse(source)
         .replace(/<p>\s*<\/p>\n?/g, '')
         .trim();
+}
+
+/** A content/articles/<slug>.md file: `key: value` front matter, then Markdown. */
+export function parseArticle(slug, source) {
+    const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+
+    if (!match) {
+        throw new Error(`content/articles/${slug}.md has no front matter.`);
+    }
+
+    const meta = Object.fromEntries(
+        match[1]
+            .split(/\r?\n/)
+            .map((line) => line.match(/^(\w+):\s*(.*)$/))
+            .filter(Boolean)
+            .map(([, key, value]) => [
+                key,
+                value.trim().replace(/^(["'])(.*)\1$/, '$2'),
+            ]),
+    );
+
+    return {
+        ...meta,
+        slug,
+        publishedAt: meta.date,
+        updatedAt: meta.updated,
+        markdown: match[2].trim(),
+        fromRepo: true,
+    };
+}
+
+/** Every article kept in the repo. */
+export function repoArticles() {
+    if (!fs.existsSync(contentDir)) {
+        return [];
+    }
+
+    return fs
+        .readdirSync(contentDir)
+        .filter((file) => file.endsWith('.md'))
+        .map((file) => {
+            const slug = file.slice(0, -3);
+            const article = parseArticle(
+                slug,
+                fs.readFileSync(path.join(contentDir, file), 'utf8'),
+            );
+
+            return fs.existsSync(path.join(ogDir, `${slug}.jpg`))
+                ? { ...article, ogImage: `/og/articles/${slug}.jpg` }
+                : article;
+        });
 }
 
 /** Problems with one article from the sheet, empty when it can be published. */
@@ -141,26 +199,15 @@ export function prepare(articles, coverExists) {
                 1,
                 Math.round(article.markdown.split(/\s+/).length / 200),
             ),
-            html: toHtml(article.markdown),
+            html: toHtml(article.markdown, !article.fromRepo),
+            // Search and share extras, only repo articles have them.
+            keyword: article.keyword,
+            ogImage: article.ogImage,
         }))
         .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
-async function main() {
-    const url = process.env.ARTICLES_URL;
-
-    if (!url) {
-        if (!fs.existsSync(output)) {
-            fs.writeFileSync(output, '[]\n');
-        }
-
-        console.log(
-            'ARTICLES_URL is not set; using public/articles.json as is.',
-        );
-
-        return;
-    }
-
+async function sheetArticles(url) {
     const response = await fetch(url, { redirect: 'follow' });
 
     if (!response.ok) {
@@ -177,13 +224,21 @@ async function main() {
         throw new Error('Articles web app sent no "articles" list.');
     }
 
+    return data.articles;
+}
+
+async function main() {
+    const url = process.env.ARTICLES_URL;
+    const sheet = url ? await sheetArticles(url) : [];
     const articles = prepare(
-        data.articles,
+        [...sheet, ...repoArticles()],
         (file) =>
             // Only a bare file name, so a cover can never point outside the images folder.
             /^[\w.-]+$/.test(file) && fs.existsSync(path.join(images, file)),
     );
 
+    // shortcut: every article's HTML ships in this one file, fine for a few hundred;
+    // split into a list file plus one file per article (and paginate /articles) after that.
     fs.writeFileSync(output, `${JSON.stringify(articles)}\n`);
     console.log(
         `${articles.length} article(s) written to public/articles.json.`,

@@ -192,10 +192,14 @@ function jsonLd(name, page) {
             mainEntityOfPage: { '@id': `${url}#webpage` },
             headline: page.article.title,
             description: page.article.excerpt,
-            image: base + page.article.cover,
+            image: base + (page.article.ogImage ?? page.article.cover),
+            keywords: page.article.keyword,
             datePublished: page.article.publishedAt,
             dateModified: page.article.updatedAt,
-            author: { '@type': 'Person', name: page.article.author },
+            author:
+                page.article.author === '2Connect Team'
+                    ? { '@id': `${base}/#organization` }
+                    : { '@type': 'Person', name: page.article.author },
             publisher: { '@id': `${base}/#organization` },
             articleSection: page.article.category,
             inLanguage: seo.language,
@@ -265,11 +269,18 @@ function metaTags(name, page, title) {
 
     const url = urlFor(page.path);
     const article = page.article;
-    const image = base + (article?.cover ?? seo.image.path);
+    const image = base + (article?.ogImage ?? article?.cover ?? seo.image.path);
     const imageAlt = article?.coverAlt ?? seo.image.alt;
     // Covers vary in size, so only the default share image states its size.
     const extraTags = article
-        ? `<meta property="article:published_time" content="${escape(article.publishedAt)}">
+        ? `${
+              // Generated share cards are always 1200x630; other covers vary.
+              article.ogImage
+                  ? `<meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        `
+                  : ''
+          }<meta property="article:published_time" content="${escape(article.publishedAt)}">
         <meta property="article:modified_time" content="${escape(article.updatedAt)}">
         <meta property="article:section" content="${escape(article.category)}">
         `

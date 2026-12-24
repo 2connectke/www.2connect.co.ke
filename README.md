@@ -104,6 +104,14 @@ Sheet row + Google Doc ──► Apps Script web app (Published rows, Docs as Ma
 
 To take an article down, set it back to Draft and publish again. Never change a slug once an article is live: it is the article's web address.
 
+### Daily articles (automated)
+
+Besides the sheet, the site publishes every Markdown file in `app/content/articles/`. A job on the maintainer's laptop (`app/scripts/editorial/`, rules in `app/editorial/`) researches and writes three a day, each with a share image in `app/public/og/articles/`, and opens a pull request. It never merges. Merge the pull request (sandbox), then merge GitLab `dev` into `main` (live).
+
+- Install the schedule once: `app/scripts/editorial/install.sh` (login, screen unlock and 13:00). Needs `claude`, `gh`, and `npx playwright install chromium`.
+- Run now: `systemctl --user start --no-block 2connect-articles.service`
+- Check an article by hand: `cd app && node scripts/editorial/lint.mjs`
+
 ### Setting it up (once)
 
 1. Create the **2Connect articles** sheet in the 2Connect Google account. Open **Extensions > Apps Script**, paste `app/scripts/apps-script/Code.gs`, turn on **Project Settings > Show "appsscript.json"** and paste `app/scripts/apps-script/appsscript.json`. Reload the sheet and choose **2Connect > Set up sheet**.

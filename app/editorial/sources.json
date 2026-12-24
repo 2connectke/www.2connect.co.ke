@@ -1,0 +1,26 @@
+{
+    "note": "Feeds the research stage reads for the news slot. Candidates only: every claim is still verified against the primary source. Add or remove feeds freely.",
+    "feeds": [
+        {
+            "name": "Google News: Kenya youth volunteering",
+            "url": "https://news.google.com/rss/search?q=Kenya+youth+volunteer&hl=en-KE&gl=KE&ceid=KE:en"
+        },
+        {
+            "name": "Google News: Kenya youth programmes",
+            "url": "https://news.google.com/rss/search?q=Kenya+youth+programme+opportunities&hl=en-KE&gl=KE&ceid=KE:en"
+        },
+        {
+            "name": "Google News: Kenya community cleanup and trees",
+            "url": "https://news.google.com/rss/search?q=Kenya+community+cleanup+OR+tree+planting+youth&hl=en-KE&gl=KE&ceid=KE:en"
+        },
+        {
+            "name": "Google News: Africa youth volunteering",
+            "url": "https://news.google.com/rss/search?q=Africa+youth+volunteering&hl=en-KE&gl=KE&ceid=KE:en"
+        },
+        {
+            "name": "UN News Africa",
+            "url": "https://news.un.org/feed/subscribe/en/news/region/africa/feed/rss.xml"
+        }
+    ],
+    "maxAgeHours": 168
+}
