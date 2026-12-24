@@ -39,6 +39,9 @@ if [ $HERE = 1 ]; then WORK=$REPO; else
 fi
 cd "$WORK/app"; RUN=editorial/runs/$DATE; rm -rf "$RUN"; mkdir -p "$RUN"
 
+# A fresh random order each day, so each writer gets one of the three.
+BYLINES=$(shuf -e Mwangi Kelvin Eve | paste -sd, -)
+
 note "Writing today's articles" "Research, writing and fact-checking has started."
 TOOLS=(Read Write Edit Glob Grep WebFetch WebSearch Agent ToolSearch 'Bash(node scripts/editorial/*)' 'Bash(npm run types:check)' 'Bash(npm test)' 'Bash(npm run build)' 'Bash(ls *)' 'Bash(mkdir *)' 'Bash(date *)')
 # Topics waiting in unmerged pull requests are not in the checkout yet.
@@ -46,6 +49,7 @@ OPEN=$(gh pr list --state open --limit 30 --json headRefName,files --jq '.[] | s
 PROMPT="$(cat editorial/PIPELINE.md)
 
 Today: $DATE. Run folder: editorial/runs/$DATE. Article count: $COUNT.
+Bylines in order, one per article (start again if there are more): $BYLINES.
 Already written and waiting for merge (do not repeat these topics): ${OPEN:-none}"
 # The tool lists are variadic, so the prompt goes last after "--".
 timeout 120m claude -p --model "${ARTICLES_MODEL:-sonnet}" --max-budget-usd "${ARTICLES_MAX_USD:-25}" --permission-mode acceptEdits --strict-mcp-config \

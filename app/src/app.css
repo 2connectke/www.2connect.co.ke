@@ -316,7 +316,7 @@
     }
 }
 
-/* Article text from the articles sheet's Google Docs (HTML built by scripts/articles.mjs). */
+/* Article text from content/articles/ (HTML built by scripts/articles.mjs). */
 @utility prose-article {
     color: var(--color-body);
     font-size: 1.125rem;

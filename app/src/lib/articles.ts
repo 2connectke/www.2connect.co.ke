@@ -13,7 +13,7 @@ export interface Article {
     publishedAt: string;
     updatedAt: string;
     minutes: number;
-    /** Built from the article's Google Doc and made safe at build time. */
+    /** Built from the article's Markdown and made safe at build time. */
     html: string;
 }
 
