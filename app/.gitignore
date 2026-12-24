@@ -11,3 +11,6 @@ npm-debug.log
 /.idea
 /.vscode
 /.zed
+
+# Daily article run logs (scripts/editorial/).
+/editorial/runs
