@@ -4,6 +4,18 @@ import { Link } from '@/lib/router';
 import { cn } from '@/lib/utils';
 
 const variants = {
+    navy: {
+        base: 'bg-navy text-white hover:bg-ink',
+        dot: 'bg-sun text-ink',
+    },
+    paper: {
+        base: 'bg-white text-ink hover:bg-sun',
+        dot: 'bg-navy text-white',
+    },
+    'sun-navy': {
+        base: 'bg-sun text-ink hover:bg-white',
+        dot: 'bg-navy text-white',
+    },
     sun: {
         base: 'bg-sun text-ink hover:bg-white',
         dot: 'bg-ink text-white',

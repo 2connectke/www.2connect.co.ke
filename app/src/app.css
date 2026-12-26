@@ -277,6 +277,14 @@
     padding-inline: clamp(1rem, 4vw, 4rem);
 }
 
+/* 2Connect Hub content column: 1248px inside 48px gutters, as designed. */
+@utility hub-wrap {
+    width: 100%;
+    max-width: 1344px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
 @utility text-display-xl {
     font-family: var(--font-display);
     font-size: clamp(3.25rem, 9.2vw, 9.5rem);

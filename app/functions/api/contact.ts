@@ -33,7 +33,7 @@ interface PagesContext {
     waitUntil: (promise: Promise<unknown>) => void;
 }
 
-const enquiryTypes: EnquiryType[] = ['general', 'volunteer', 'partner'];
+const enquiryTypes: EnquiryType[] = ['general', 'volunteer', 'partner', 'hub'];
 
 const limits = {
     name: 120,
@@ -67,7 +67,7 @@ function parseEnquiry(body: Record<string, unknown>): Enquiry | string {
         email: line(body.email, limits.email).toLowerCase(),
         phone: line(body.phone, limits.phone),
         organization:
-            type === 'partner'
+            type === 'partner' || type === 'hub'
                 ? line(body.organization, limits.organization)
                 : '',
         message: text(body.message, limits.message),
@@ -81,7 +81,14 @@ function parseEnquiry(body: Record<string, unknown>): Enquiry | string {
         return 'That email address does not look right.';
     }
 
-    if (enquiry.type === 'partner' && !enquiry.organization) {
+    if (enquiry.type === 'hub' && body.consent !== true) {
+        return 'Please tick the box so we may contact you.';
+    }
+
+    if (
+        (enquiry.type === 'partner' || enquiry.type === 'hub') &&
+        !enquiry.organization
+    ) {
         return 'Please tell us the name of your organisation.';
     }
 
@@ -122,6 +129,7 @@ const typeLabels: Record<EnquiryType, string> = {
     general: 'General',
     volunteer: 'Volunteer',
     partner: 'Partnership',
+    hub: 'Hub early access',
 };
 
 async function saveToAirtable(env: Env, enquiry: Enquiry) {

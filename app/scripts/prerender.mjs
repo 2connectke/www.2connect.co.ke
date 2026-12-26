@@ -55,6 +55,12 @@ const components = {
     articles: 'articles',
     contact: 'contact',
     brand: 'brand-styles',
+    hub: 'hub',
+    hubHowItWorks: 'hub/how-it-works',
+    hubFeatures: 'hub/features',
+    hubVolunteers: 'hub/volunteers',
+    hubSafety: 'hub/safety',
+    hubEarlyAccess: 'hub/early-access',
 };
 
 const publicPages = Object.values(seo.pages).filter((page) => !page.private);
@@ -174,10 +180,10 @@ function jsonLd(name, page) {
             about: { '@id': `${base}/#organization` },
             primaryImageOfPage: {
                 '@type': 'ImageObject',
-                url: base + seo.image.path,
-                width: seo.image.width,
-                height: seo.image.height,
-                caption: seo.image.alt,
+                url: base + (page.image ?? seo.image).path,
+                width: (page.image ?? seo.image).width,
+                height: (page.image ?? seo.image).height,
+                caption: (page.image ?? seo.image).alt,
             },
             ...(name !== 'home' && {
                 breadcrumb: { '@id': `${url}#breadcrumb` },
@@ -203,6 +209,19 @@ function jsonLd(name, page) {
             publisher: { '@id': `${base}/#organization` },
             articleSection: page.article.category,
             inLanguage: seo.language,
+        });
+    }
+
+    if (name === 'hub') {
+        graph.push({
+            '@type': 'SoftwareApplication',
+            '@id': `${url}#software`,
+            name: '2Connect Hub',
+            applicationCategory: 'BusinessApplication',
+            operatingSystem: 'Web',
+            url,
+            description: page.description,
+            publisher: { '@id': `${base}/#organization` },
         });
     }
 
@@ -269,8 +288,9 @@ function metaTags(name, page, title) {
 
     const url = urlFor(page.path);
     const article = page.article;
-    const image = base + (article?.ogImage ?? article?.cover ?? seo.image.path);
-    const imageAlt = article?.coverAlt ?? seo.image.alt;
+    const share = page.image ?? seo.image;
+    const image = base + (article?.ogImage ?? article?.cover ?? share.path);
+    const imageAlt = article?.coverAlt ?? share.alt;
     // Covers vary in size, so only the default share image states its size.
     const extraTags = article
         ? `${
@@ -284,8 +304,8 @@ function metaTags(name, page, title) {
         <meta property="article:modified_time" content="${escape(article.updatedAt)}">
         <meta property="article:section" content="${escape(article.category)}">
         `
-        : `<meta property="og:image:width" content="${seo.image.width}">
-        <meta property="og:image:height" content="${seo.image.height}">
+        : `<meta property="og:image:width" content="${share.width}">
+        <meta property="og:image:height" content="${share.height}">
         `;
     const robots = indexable
         ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
