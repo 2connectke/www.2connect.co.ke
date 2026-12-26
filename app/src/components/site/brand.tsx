@@ -6,15 +6,19 @@ export default function Brand({
     tone = 'dark',
     className,
     onClick,
+    name = '2Connect',
+    href = '/',
 }: {
     tone?: 'dark' | 'light';
     className?: string;
     onClick?: () => void;
+    name?: string;
+    href?: string;
 }) {
     return (
         <Link
-            href="/"
-            aria-label="2Connect home"
+            href={href}
+            aria-label={`${name} home`}
             onClick={onClick}
             className={cn('group inline-flex items-center gap-2.5', className)}
         >
@@ -31,7 +35,7 @@ export default function Brand({
                     tone === 'dark' ? 'text-ink' : 'text-white',
                 )}
             >
-                2Connect
+                {name}
             </span>
         </Link>
     );

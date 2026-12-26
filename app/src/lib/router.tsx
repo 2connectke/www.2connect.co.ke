@@ -41,6 +41,8 @@ export function useUrl() {
     return useSyncExternalStore(onNavigate, currentUrl, currentUrl);
 }
 
+export const isHubUrl = (url: string) => /^\/hub(\/|\?|$)/.test(url);
+
 export type PageName = keyof typeof seo.pages;
 
 /** Page name for a path, from data/seo.json. /articles/<slug> is the articles page too. */

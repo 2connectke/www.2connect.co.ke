@@ -10,17 +10,9 @@ import type { ChangeEvent, SubmitEvent } from 'react';
 import OverlapMark from '@/components/site/overlap-mark';
 import { contact } from '@/data/site';
 import FormField from './FormField';
-import Turnstile from './Turnstile';
+import Turnstile, { TURNSTILE_SITE_KEY } from './Turnstile';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-
-/**
- * Public Turnstile site key (Cloudflare dashboard > Turnstile). Leave empty to
- * skip the spam check, e.g. before the widget exists. The matching secret is
- * TURNSTILE_SECRET_KEY on the Pages project; set both or neither.
- */
-// TODO: paste the 2Connect Turnstile site key here.
-const TURNSTILE_SITE_KEY = '0x4AAAAAAFi2LQ1F14bc7ipU';
 
 interface ContactFormData {
     name: string;

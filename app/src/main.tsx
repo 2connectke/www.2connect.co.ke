@@ -27,6 +27,12 @@ const components: Record<PageName, string> = {
     articles: 'articles',
     contact: 'contact',
     brand: 'brand-styles',
+    hub: 'hub',
+    hubHowItWorks: 'hub/how-it-works',
+    hubFeatures: 'hub/features',
+    hubVolunteers: 'hub/volunteers',
+    hubSafety: 'hub/safety',
+    hubEarlyAccess: 'hub/early-access',
 };
 
 const modules = import.meta.glob<{ default: Page }>('./pages/**/index.tsx');

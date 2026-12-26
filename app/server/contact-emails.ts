@@ -8,7 +8,7 @@
  */
 import { contact } from '../src/data/site';
 
-export type EnquiryType = 'general' | 'volunteer' | 'partner';
+export type EnquiryType = 'general' | 'volunteer' | 'partner' | 'hub';
 
 export interface Enquiry {
     type: EnquiryType;
@@ -216,6 +216,26 @@ const confirmationCopy: Record<EnquiryType, ConfirmationCopy> = {
         ],
         cta: { label: 'See how we work', href: `${SITE_URL}/about` },
     },
+    hub: {
+        subject: 'Your 2Connect Hub early access request',
+        eyebrow: 'Request received',
+        headline: ['Your request', 'is in.'],
+        lines: [
+            'Thanks for your interest in 2Connect Hub. We are opening to partner organisations first, we read every request and we set you up ourselves. Someone will get in touch within one working day.',
+        ],
+        photo: {
+            file: '2connect-outreach-01.jpg',
+            alt: '2Connect volunteers at a community outreach day',
+        },
+        finalStep: [
+            'We set you up',
+            'We walk your team through it and set up your account ourselves.',
+        ],
+        cta: {
+            label: 'See how it works',
+            href: `${SITE_URL}/hub/how-it-works`,
+        },
+    },
 };
 
 /**
@@ -340,6 +360,12 @@ const teamStyle: Record<
         ink: color.navy,
         chip: color.navy,
     },
+    hub: {
+        title: 'Hub early access',
+        band: color.azureSoft,
+        ink: color.navy,
+        chip: color.navy,
+    },
 };
 
 /** The notification sent to the team inbox. Reply-To is the visitor. */
@@ -354,6 +380,7 @@ export function teamNotificationEmail(enquiry: Enquiry) {
         general: `${enquiry.name} has a question`,
         volunteer: `${enquiry.name} wants to volunteer`,
         partner: `${enquiry.organization || enquiry.name} wants to partner`,
+        hub: `${enquiry.organization} wants 2Connect Hub early access`,
     }[enquiry.type];
 
     const rows: [string, string][] = [

@@ -1,5 +1,12 @@
 import { useEffect, useRef } from 'react';
 
+/**
+ * Public Turnstile site key (Cloudflare dashboard > Turnstile). Leave empty to
+ * skip the spam check. The matching secret is TURNSTILE_SECRET_KEY on the Pages
+ * project; set both or neither.
+ */
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAFi2LQ1F14bc7ipU';
+
 interface TurnstileApi {
     render: (
         element: HTMLElement,

@@ -20,6 +20,7 @@ const columns = [
     {
         title: 'Programs',
         links: [
+            { label: '2Connect Hub', href: '/hub' },
             {
                 label: 'Volunteer Matching',
                 href: '/services/volunteer-matching',

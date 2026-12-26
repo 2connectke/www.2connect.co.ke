@@ -155,6 +155,90 @@
             "description": "Internal 2Connect brand and design guide. Not for public use.",
             "schema": "WebPage",
             "private": true
+        },
+        "hub": {
+            "path": "/hub",
+            "label": "2Connect Hub",
+            "title": "2Connect Hub, volunteer management software in Kenya",
+            "description": "One place for NGOs, community groups and campus clubs to bring volunteers on board, schedule them and count every checked hour. By 2Connect.",
+            "social_description": "Know who showed up. 2Connect Hub puts your volunteers, shifts and checked hours in one place.",
+            "schema": "WebPage",
+            "image": {
+                "path": "/og/2connect-hub-og.jpg",
+                "width": 1200,
+                "height": 630,
+                "alt": "2Connect Hub, volunteer management software: Know who showed up."
+            }
+        },
+        "hubHowItWorks": {
+            "path": "/hub/how-it-works",
+            "label": "How it works",
+            "title": "How 2Connect Hub works, from sign-up to verified hours",
+            "description": "Five steps, every one on record: publish shifts, prepare volunteers, run the day, hear what happened and show verified hours to boards and donors.",
+            "social_description": "Five steps. Every one on record. See how 2Connect Hub runs a volunteer programme from first hello to verified hours.",
+            "schema": "WebPage",
+            "image": {
+                "path": "/og/2connect-hub-og.jpg",
+                "width": 1200,
+                "height": 630,
+                "alt": "2Connect Hub, volunteer management software: Know who showed up."
+            }
+        },
+        "hubFeatures": {
+            "path": "/hub/features",
+            "label": "Features",
+            "title": "Volunteer scheduling, check-in and reporting features",
+            "description": "Volunteer records, rosters, replacements, SMS check-in, under-18 safeguards, stipend requests, certificates and donor reports in 2Connect Hub.",
+            "social_description": "Everything a volunteer programme needs. Switch on what you use and ask for what is missing.",
+            "schema": "WebPage",
+            "image": {
+                "path": "/og/2connect-hub-og.jpg",
+                "width": 1200,
+                "height": 630,
+                "alt": "2Connect Hub, volunteer management software: Know who showed up."
+            }
+        },
+        "hubVolunteers": {
+            "path": "/hub/volunteers",
+            "label": "For volunteers",
+            "title": "Keep a verified record of your volunteer hours",
+            "description": "Find shifts, check in and keep a record of every hour you gave, by app or SMS. Volunteers never pay. Join 2Connect Hub through your organisation.",
+            "social_description": "Your time, on record. Find shifts, check in and carry proof of every hour you volunteered.",
+            "schema": "WebPage",
+            "image": {
+                "path": "/og/2connect-hub-og.jpg",
+                "width": 1200,
+                "height": 630,
+                "alt": "2Connect Hub, volunteer management software: Know who showed up."
+            }
+        },
+        "hubSafety": {
+            "path": "/hub/safety",
+            "label": "Safety and data",
+            "title": "Volunteer safety and data protection",
+            "description": "How 2Connect Hub protects people: guardian permission for under 18s, restricted access to private records, separated organisations and encrypted keys.",
+            "social_description": "Handled with care, especially the young. What 2Connect Hub does to protect the people in it.",
+            "schema": "WebPage",
+            "image": {
+                "path": "/og/2connect-hub-og.jpg",
+                "width": 1200,
+                "height": 630,
+                "alt": "2Connect Hub, volunteer management software: Know who showed up."
+            }
+        },
+        "hubEarlyAccess": {
+            "path": "/hub/early-access",
+            "label": "Get early access",
+            "title": "Get early access to 2Connect Hub",
+            "description": "Tell us about your team. We are opening 2Connect Hub to partner organisations first, we read every request and set you up ourselves.",
+            "social_description": "Bring your team on board. Request early access to 2Connect Hub and we will set you up ourselves.",
+            "schema": "WebPage",
+            "image": {
+                "path": "/og/2connect-hub-og.jpg",
+                "width": 1200,
+                "height": 630,
+                "alt": "2Connect Hub, volunteer management software: Know who showed up."
+            }
         }
     }
 }

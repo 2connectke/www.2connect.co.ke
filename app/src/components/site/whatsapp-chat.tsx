@@ -5,7 +5,7 @@ import type { PageName } from '@/lib/router';
 import { whatsappUrl } from '@/lib/whatsapp';
 
 // What the visitor's first message says, by the page they are on.
-const messages: Record<Exclude<PageName, 'brand'>, string> = {
+const messages: Partial<Record<PageName, string>> = {
     home: 'Hi 2Connect, I found your website and would like to know how I can get involved.',
     about: 'Hi 2Connect, I have been reading about your story and mission, and I would like to know more about who you are and how I can be part of it.',
     services:
@@ -29,7 +29,7 @@ const WhatsAppChat = () => {
     const name = pageNameFor(path);
     const message = path.startsWith('/articles/')
         ? `Hi 2Connect, I have been reading this article and have a question: ${window.location.origin}${path}`
-        : messages[name && name !== 'brand' ? name : 'home'];
+        : (messages[name ?? 'home'] ?? messages.home!);
 
     return (
         <a
